@@ -12,6 +12,7 @@
   --line: #e2e0d8;
   --accent: #0d6b58;
   --accent-ink: #ffffff;
+  --bad: #b4442f;
 
   --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
@@ -35,6 +36,7 @@
     --line: #262a31;
     --accent: #52c3a8;
     --accent-ink: #0f1114;
+    --bad: #f0806b;
     color-scheme: dark;
   }
 }
@@ -46,6 +48,7 @@
   --line: #262a31;
   --accent: #52c3a8;
   --accent-ink: #0f1114;
+  --bad: #f0806b;
   color-scheme: dark;
 }
 
@@ -331,9 +334,9 @@ header.hero h1 {
   font: 500 13px/1 var(--mono); color: var(--accent); vertical-align: middle;
 }
 .post .multiplier-stat { font: 500 22px/1.2 var(--mono); color: var(--accent); }
-.post .note, .post .hint, .post .small { font-size: 0.85em; color: var(--muted); }
+.post .note, .post .hint, .post .small, .post .sources { font-size: 0.85em; color: var(--muted); }
 .post .good { color: var(--accent); }
-.post .bad { color: #b4442f; }
+.post .bad { color: var(--bad); }
 
 /* Quote family */
 .post .quote, .post .quote-box, .post .quote-highlight, .post blockquote {
@@ -349,7 +352,7 @@ header.hero h1 {
 .post .script-box, .post .summary-box, .post .conclusion-box,
 .post .warning-box, .post .highlight-box, .post .stat-highlight, .post .equation, .post .value-equation,
 .post .magic-formula, .post .code-box, .post .cta-box, .post .cta-section, .post .essence-section,
-.post .transcendence, .post .mastery-section, .post .actionable-section, .post .conclusion {
+.post .transcendence, .post .mastery-section, .post .actionable-section, .post .conclusion, .post .cta {
   margin: 28px 0; padding: 22px 24px;
   background: var(--surface); border: 0; border-left: 2px solid var(--accent);
   border-radius: 0 var(--radius) var(--radius) 0; color: var(--ink); box-shadow: none;
@@ -358,7 +361,11 @@ header.hero h1 {
   font-family: var(--mono); font-size: 15px; line-height: 1.7;
 }
 .post .script-box p, .post .code-box p, .post .formula-box p { font: inherit; }
-.post .warning-box { border-left-color: #b4442f; }
+.post .warning-box { border-left-color: var(--bad); }
+.post .formula-box, .post .equation, .post .value-equation, .post .magic-formula, .post .code-box { overflow-x: auto; }
+.post pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 15px/1.6 var(--mono); margin: 12px 0 0; }
+.post .post-endnote { margin: 48px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
+.post .post-endnote p { color: var(--muted); }
 .post [class$="-box"] > :last-child, .post [class$="-section"] > :last-child, .post .key-concept > :last-child { margin-bottom: 0; }
 
 /* Card family: plain bordered blocks */
