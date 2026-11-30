@@ -393,7 +393,12 @@ header.hero h1 {
 .post .source-link { font-size: 15px; }
 .post .action-list { padding-left: 22px; }
 
+/* Headings inside cards and boxes are labels, not section headings */
+.post [class$="-card"] :is(h3, h4), .post [class$="-box"] :is(h3, h4), .post [class$="-item"] :is(h3, h4),
+.post .golden-rule :is(h3, h4), .post .principle :is(h3, h4) { font: 600 17px/1.4 var(--sans); margin: 0 0 8px; }
+
 /* Table of contents */
+.post .toc h2, .post .table-of-contents h2 { font: 500 13px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
 .post .toc, .post .table-of-contents { margin: 0 0 48px; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: none; }
 .post .toc ul, .post .toc ol, .post .table-of-contents ul, .post .table-of-contents ol, .post .toc-list { list-style: none; padding: 0; margin: 0; font-family: var(--sans); font-size: 16px; }
 .post .toc-item { margin: 6px 0; }
