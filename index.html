@@ -1,1006 +1,266 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Tolga Uyanik — Quantitative Researcher building ML trading strategies and alternative data products. Analyst at De Canaria.">
+  <title>Tolga Uyanik · Research infrastructure for systematic trading</title>
+  <meta name="description" content="Tolga Uyanik builds research infrastructure for systematic trading: an agent-developed indicator library, a backtesting framework, a paper-trading engine with Grafana and Slack, and the agents and scrapers behind them.">
   <meta name="author" content="Tolga Uyanik">
-  <title>Tolga Uyanik — Quantitative Researcher</title>
+  <link rel="canonical" href="https://tolgauyanik.github.io/PersonalWebsite/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tolga Uyanik · Research infrastructure for systematic trading">
+  <meta property="og:description" content="An agent-developed indicator library, a backtesting framework, a paper-trading engine with Grafana and Slack, and the agents and scrapers behind them.">
+  <meta property="og:url" content="https://tolgauyanik.github.io/PersonalWebsite/">
+  <meta property="og:image" content="https://tolgauyanik.github.io/PersonalWebsite/assets/img/profile.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#fafaf7">
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
-
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-  <style>
-    /* ══════════════════════════════════════════════════════════════
-       DESIGN SYSTEM — Bugatti-inspired dark luxury + tech utility
-       Deep black canvas, thin elegant type, cyan accent
-    ══════════════════════════════════════════════════════════════ */
-    :root {
-      /* Dark luxury palette */
-      --bg: oklch(6% 0.01 260);
-      --surface: oklch(10% 0.012 260);
-      --surface-elevated: oklch(14% 0.015 260);
-      --fg: oklch(95% 0.005 260);
-      --fg-muted: oklch(60% 0.01 260);
-      --border: oklch(20% 0.015 260);
-
-      /* Cyan accent — Bugatti Chiron inspired */
-      --accent: oklch(70% 0.18 200);
-      --accent-glow: oklch(70% 0.18 200 / 0.3);
-
-      /* Typography */
-      --font-display: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-
-      /* Spacing */
-      --space-xs: 0.5rem;
-      --space-sm: 1rem;
-      --space-md: 2rem;
-      --space-lg: 4rem;
-      --space-xl: 8rem;
-
-      /* Motion */
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-      --duration-fast: 150ms;
-      --duration-normal: 300ms;
-      --duration-slow: 600ms;
-    }
-
-    /* ══════════════════════════════════════════════════════════════
-       RESET & BASE
-    ══════════════════════════════════════════════════════════════ */
-    *, *::before, *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    body {
-      font-family: var(--font-body);
-      font-weight: 400;
-      font-size: 16px;
-      line-height: 1.6;
-      color: var(--fg);
-      background: var(--bg);
-      overflow-x: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      max-width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    /* ══════════════════════════════════════════════════════════════
-       NAVIGATION — Minimal, sticky, luxury feel
-    ══════════════════════════════════════════════════════════════ */
-    .nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      padding: var(--space-md) var(--space-lg);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: linear-gradient(to bottom, var(--bg), transparent);
-      transition: background var(--duration-normal) var(--ease-out);
-    }
-
-    .nav.scrolled {
-      background: oklch(6% 0.01 260 / 0.9);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-    }
-
-    .nav-logo {
-      font-weight: 500;
-      font-size: 1.125rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: var(--space-md);
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 0.875rem;
-      font-weight: 400;
-      letter-spacing: 0.05em;
-      color: var(--fg-muted);
-      transition: color var(--duration-fast) var(--ease-out);
-    }
-
-    .nav-links a:hover {
-      color: var(--fg);
-    }
-
-    .nav-mobile-toggle {
-      display: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: var(--space-xs);
-    }
-
-    .nav-mobile-toggle span {
-      display: block;
-      width: 24px;
-      height: 2px;
-      background: var(--fg);
-      margin: 5px 0;
-      transition: transform var(--duration-fast) var(--ease-out);
-    }
-
-    /* ══════════════════════════════════════════════════════════════
-       HERO — Full-bleed project showcase (Bugatti DNA)
-    ══════════════════════════════════════════════════════════════ */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: var(--space-xl) var(--space-lg);
-      position: relative;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background:
-        radial-gradient(ellipse 80% 50% at 50% 0%, var(--accent-glow), transparent),
-        radial-gradient(ellipse 60% 40% at 80% 80%, oklch(50% 0.1 280 / 0.1), transparent);
-      pointer-events: none;
-    }
-
-    .hero-content {
-      position: relative;
-      max-width: 1400px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    .hero-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: var(--space-sm);
-    }
-
-    .hero-title {
-      font-size: clamp(3rem, 10vw, 8rem);
-      font-weight: 300;
-      letter-spacing: -0.03em;
-      line-height: 1;
-      margin-bottom: var(--space-md);
-    }
-
-    .hero-title strong {
-      font-weight: 500;
-    }
-
-    .hero-subtitle {
-      font-size: clamp(1rem, 2vw, 1.25rem);
-      font-weight: 300;
-      color: var(--fg-muted);
-      max-width: 600px;
-      margin-bottom: var(--space-lg);
-    }
-
-    .hero-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-sm);
-      padding: var(--space-sm) var(--space-md);
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--fg);
-      font-size: 0.875rem;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all var(--duration-normal) var(--ease-out);
-    }
-
-    .hero-cta:hover {
-      background: var(--fg);
-      color: var(--bg);
-      border-color: var(--fg);
-    }
-
-    .hero-cta svg {
-      width: 16px;
-      height: 16px;
-      transition: transform var(--duration-fast) var(--ease-out);
-    }
-
-    .hero-cta:hover svg {
-      transform: translateX(4px);
-    }
-
-    /* ══════════════════════════════════════════════════════════════
-       PROJECTS — Cinematic cards, Bugatti showcase style
-    ══════════════════════════════════════════════════════════════ */
-    .projects {
-      padding: var(--space-xl) var(--space-lg);
-      max-width: 1600px;
-      margin: 0 auto;
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: var(--space-lg);
-      padding-bottom: var(--space-md);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-label {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--fg-muted);
-    }
-
-    .section-title {
-      font-size: clamp(2rem, 5vw, 3.5rem);
-      font-weight: 300;
-      letter-spacing: -0.02em;
-    }
-
-    .section-count {
-      font-family: var(--font-mono);
-      font-size: 0.875rem;
-      color: var(--fg-muted);
-    }
-
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: var(--space-md);
-    }
-
-    .project-card {
-      position: relative;
-      aspect-ratio: 16/10;
-      overflow: hidden;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      transition: all var(--duration-slow) var(--ease-out);
-    }
-
-    .project-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-4px);
-    }
-
-    .project-card.featured {
-      grid-column: span 2;
-      aspect-ratio: 21/9;
-    }
-
-    .project-image {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.6;
-      transition: all var(--duration-slow) var(--ease-out);
-    }
-
-    .project-card:hover .project-image {
-      opacity: 0.8;
-      transform: scale(1.03);
-    }
-
-    .project-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, var(--bg) 0%, transparent 60%);
-      pointer-events: none;
-    }
-
-    .project-content {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: var(--space-md);
-    }
-
-    .project-tag {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.625rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: var(--space-xs);
-    }
-
-    .project-title {
-      font-size: 1.5rem;
-      font-weight: 400;
-      letter-spacing: -0.01em;
-      margin-bottom: var(--space-xs);
-    }
-
-    .project-desc {
-      font-size: 0.875rem;
-      color: var(--fg-muted);
-      max-width: 500px;
-      line-height: 1.5;
-    }
-
-    .project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      margin-top: var(--space-sm);
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--fg);
-      opacity: 0;
-      transform: translateY(10px);
-      transition: all var(--duration-normal) var(--ease-out);
-    }
-
-    .project-card:hover .project-link {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .project-link svg {
-      width: 14px;
-      height: 14px;
-    }
-
-    /* ══════════════════════════════════════════════════════════════
-       ABOUT — Clean, refined section
-    ══════════════════════════════════════════════════════════════ */
-    .about {
-      padding: var(--space-xl) var(--space-lg);
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      gap: var(--space-xl);
-      align-items: start;
-    }
-
-    .about-left {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-    }
-
-    .about-label {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    .about-photo-wrapper {
-      position: relative;
-    }
-
-    .about-photo {
-      width: 280px;
-      height: 350px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      filter: grayscale(20%);
-      transition: all var(--duration-normal) var(--ease-out);
-    }
-
-    .about-photo:hover {
-      filter: grayscale(0%);
-      border-color: var(--accent);
-    }
-
-    .about-mini-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--space-sm);
-      margin-top: var(--space-md);
-      padding: var(--space-md);
-      background: var(--surface);
-      border: 1px solid var(--border);
-    }
-
-    .about-mini-stats .stat {
-      text-align: center;
-    }
-
-    .about-mini-stats .stat-value {
-      font-size: 1.5rem;
-    }
-
-    .about-mini-stats .stat-label {
-      font-size: 0.625rem;
-    }
-
-    .about-content {
-      font-size: 1.25rem;
-      font-weight: 300;
-      line-height: 1.8;
-      color: var(--fg-muted);
-    }
-
-    .about-content strong {
-      color: var(--fg);
-      font-weight: 400;
-    }
-
-    .about-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--space-md);
-      margin-top: var(--space-lg);
-    }
-
-    .stat {
-      padding: var(--space-lg);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      transition: all var(--duration-normal) var(--ease-out);
-    }
-
-    .stat:hover {
-      border-color: var(--accent);
-      background: var(--surface-elevated);
-    }
-
-    .stat-value {
-      font-size: 3rem;
-      font-weight: 300;
-      letter-spacing: -0.02em;
-      color: var(--accent);
-      margin-bottom: var(--space-xs);
-      white-space: nowrap;
-    }
-
-    .stat-label {
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--fg-muted);
-      margin-top: var(--space-xs);
-    }
-
-    /* ══════════════════════════════════════════════════════════════
-       CONTACT — Minimal luxury cards
-    ══════════════════════════════════════════════════════════════ */
-    .contact {
-      padding: var(--space-xl) var(--space-lg);
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .contact-header {
-      text-align: center;
-      margin-bottom: var(--space-lg);
-    }
-
-    .contact-title {
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-weight: 300;
-      letter-spacing: -0.02em;
-      margin-bottom: var(--space-sm);
-    }
-
-    .contact-subtitle {
-      font-size: 1rem;
-      color: var(--fg-muted);
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--space-md);
-    }
-
-    .contact-card {
-      padding: var(--space-lg);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      text-align: center;
-      transition: all var(--duration-normal) var(--ease-out);
-    }
-
-    .contact-card:hover {
-      border-color: var(--accent);
-      background: var(--surface-elevated);
-    }
-
-    .contact-icon {
-      width: 40px;
-      height: 40px;
-      margin: 0 auto var(--space-md);
-      color: var(--accent);
-    }
-
-    .contact-card-title {
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--fg-muted);
-      margin-bottom: var(--space-xs);
-    }
-
-    .contact-card-value {
-      font-size: 1rem;
-      font-weight: 400;
-      color: var(--fg);
-    }
-
-    .contact-card-value:hover {
-      color: var(--accent);
-    }
-
-    /* ══════════════════════════════════════════════════════════════
-       FOOTER — Clean, refined
-    ══════════════════════════════════════════════════════════════ */
-    .footer {
-      padding: var(--space-lg) var(--space-lg);
-      border-top: 1px solid var(--border);
-      text-align: center;
-      max-width: 1600px;
-      margin: 0 auto;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: var(--space-sm);
-      flex-wrap: wrap;
-      margin-bottom: var(--space-xs);
-    }
-
-    .footer-name {
-      font-weight: 500;
-      letter-spacing: 0.05em;
-    }
-
-    .footer-dot {
-      color: var(--fg-muted);
-    }
-
-    .footer-link {
-      color: var(--fg-muted);
-      font-size: 0.875rem;
-      transition: color var(--duration-fast) var(--ease-out);
-    }
-
-    .footer-link:hover {
-      color: var(--accent);
-    }
-
-    .footer-tagline {
-      font-size: 0.75rem;
-      font-style: italic;
-      color: var(--fg-muted);
-      letter-spacing: 0.02em;
-    }
-
-    /* ══════════════════════════════════════════════════════════════
-       RESPONSIVE — Mobile-first breakpoints
-    ══════════════════════════════════════════════════════════════ */
-    @media (max-width: 1024px) {
-      .project-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .project-card.featured {
-        grid-column: span 1;
-        aspect-ratio: 16/10;
-      }
-
-      .about-grid {
-        grid-template-columns: 1fr;
-        gap: var(--space-md);
-      }
-
-      .about-left {
-        align-items: center;
-      }
-
-      .about-photo {
-        width: 200px;
-        height: 250px;
-      }
-    }
-
-    @media (max-width: 768px) {
-      :root {
-        --space-lg: 2rem;
-        --space-xl: 4rem;
-      }
-
-      .nav {
-        padding: var(--space-sm) var(--space-md);
-      }
-
-      .nav-links {
-        display: none;
-      }
-
-      .nav-mobile-toggle {
-        display: block;
-      }
-
-      .hero {
-        padding: var(--space-xl) var(--space-md);
-      }
-
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .about-stats {
-        grid-template-columns: 1fr;
-        gap: var(--space-md);
-      }
-
-      .footer {
-        flex-direction: column;
-        gap: var(--space-sm);
-        text-align: center;
-      }
-    }
-
-    /* ══════════════════════════════════════════════════════════════
-       ANIMATIONS — Smooth, elegant reveals
-    ══════════════════════════════════════════════════════════════ */
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .animate-in {
-      animation: fadeInUp var(--duration-slow) var(--ease-out) forwards;
-      opacity: 0;
-    }
-
-    .animate-delay-1 { animation-delay: 100ms; }
-    .animate-delay-2 { animation-delay: 200ms; }
-    .animate-delay-3 { animation-delay: 300ms; }
-    .animate-delay-4 { animation-delay: 400ms; }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <script>/* set theme before first paint: saved choice, else OS setting */(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
 </head>
 <body>
-  <!-- Navigation -->
-  <nav class="nav" id="nav">
-    <a href="#" class="nav-logo">Tolga Uyanik</a>
-    <ul class="nav-links">
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="Blogs.html">Blog</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <button class="nav-mobile-toggle" aria-label="Toggle menu">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="Main">
+    <div class="wrap">
+      <a href="index.html" class="brand">Tolga Uyanik</a>
+      <button class="theme-toggle" type="button" aria-label="Switch colour theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="Blogs.html">Writing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
   </nav>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-content">
-      <p class="hero-eyebrow animate-in">Quantitative Researcher · Analyst @ De Canaria</p>
-      <h1 class="hero-title animate-in animate-delay-1">
-        Building systems<br>that <strong>find alpha</strong>
-      </h1>
-      <p class="hero-subtitle animate-in animate-delay-2">
-        Three-stage ML pipeline: real-time monitor → cost-adjusted backtester → strategy miner.<br>
-        70+ indicators, 72–74% win rates, Profit Factors up to 9.5×.
-      </p>
-      <a href="#projects" class="hero-cta animate-in animate-delay-3">
-        View Projects
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M5 12h14M12 5l7 7-7 7"/>
-        </svg>
-      </a>
-    </div>
-  </section>
+  <main id="main">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="wrap">
+        <p class="eyebrow hero-enter">Quant research engineer · Analyst at De Canaria</p>
+        <h1 class="hero-enter">I build research infrastructure for systematic trading.</h1>
+        <p class="lede hero-enter">
+          <strong>An indicator library developed by agents, a backtesting framework, and a paper-trading engine</strong>
+          with live Grafana dashboards and Slack alerts. Plus the Claude Code skills, agents and scrapers that keep it all moving.
+        </p>
+        <div class="hero-actions hero-enter">
+          <a class="btn btn-primary" href="#work">See the work</a>
+          <a class="btn btn-ghost" href="#contact">Book a call</a>
+        </div>
 
-  <!-- Projects -->
-  <section class="projects" id="projects">
-    <header class="section-header">
-      <div>
-        <p class="section-label">Quant Research Platform</p>
-        <h2 class="section-title">The Pipeline</h2>
+        <nav class="flow" aria-label="How the projects connect">
+          <a href="#scrapy-rag">Scrapy + RAG</a><span class="arrow" aria-hidden="true">→</span>
+          <a href="#skills-agents">Skills &amp; agents</a><span class="arrow" aria-hidden="true">→</span>
+          <a href="#pandasta">PandasTa</a><span class="arrow" aria-hidden="true">→</span>
+          <a href="#backtesting">Backtesting</a><span class="arrow" aria-hidden="true">→</span>
+          <a href="#paper-trading">Paper trading</a>
+        </nav>
       </div>
-      <p class="section-count">Discover → Validate → Deploy → Monitor → Verify</p>
     </header>
 
-    <div class="project-grid">
-      <!-- Featured: Strategy Miner -->
-      <div class="project-card featured">
-        <img src="assets/img/Finance.jpg" alt="Strategy Miner" class="project-image">
-        <div class="project-overlay"></div>
-        <div class="project-content">
-          <span class="project-tag">Stage 1 — Discover</span>
-          <h3 class="project-title">Strategy Miner</h3>
-          <p class="project-desc">
-            Automated alpha discovery engine. Searches hundreds of indicator combinations, tests against minimum-trade-count and profitability gates,
-            runs survivors through walk-forward validation. Top strategies hit 72–74% win rates and Profit Factors up to 9.5×.
-          </p>
-          <span class="project-link">
-            ML Feature Engineering · Search at Scale
-          </span>
+    <!-- Work -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Selected work</p>
+          <h2 id="work-title">Five projects, one research loop</h2>
+          <p>Each one feeds the next: sources become context for agents, agents extend the indicator library, and the library drives backtests and paper trading.</p>
+        </div>
+
+        <div class="projects">
+          <article class="project" id="pandasta">
+            <span class="project-num">01</span>
+            <div>
+              <h3>PandasTa: agentic development</h3>
+              <p class="value">A technical-analysis library extended by an unattended agent pipeline.</p>
+            </div>
+            <div>
+              <ul>
+                <li>Fork of pandas-ta, extended with price-action and smart-money indicators and built for ML feature generation. 237 indicators are registered.</li>
+                <li>New indicators arrive as GitHub issues. An issue-writer skill scopes each port; an issue-solver agent implements it in its own worktree with tests.</li>
+                <li>Every change passes an independent review gate before a pull request opens.</li>
+              </ul>
+              <div class="project-meta">
+                <a class="link" href="https://github.com/TolgaUyanik/PandasTa" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <span class="stack">Python · pandas · Claude Code · GitHub Actions</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" id="backtesting">
+            <span class="project-num">02</span>
+            <div>
+              <h3>Backtesting framework</h3>
+              <p class="value">Strategy mining and simulation for BIST-100 and US equities.</p>
+            </div>
+            <div>
+              <ul>
+                <li>An indicator engine computes several hundred feature columns per bar; a generator builds candidate strategies from them automatically.</li>
+                <li>Simulation charges real broker commissions, and survivors go through walk-forward validation.</li>
+                <li>Strategies are ranked on four gates at once: weighted profit factor, Sharpe ratio, win rate and consistency.</li>
+              </ul>
+              <div class="project-meta">
+                <span class="private">Private repository</span>
+                <span class="stack">Python · pandas · scikit-learn · XGBoost · Parquet</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" id="paper-trading">
+            <span class="project-num">03</span>
+            <div>
+              <h3>Paper trading with Grafana &amp; Slack</h3>
+              <p class="value">A scheduled engine that runs the selected strategies on paper and reports on them.</p>
+            </div>
+            <div>
+              <ul>
+                <li>Dockerized and cron-driven: daily and intraday BIST books open, manage and close paper positions on their own.</li>
+                <li>Grafana dashboards track open positions, closed trades and how live results compare with the backtest.</li>
+                <li>Slack alerts report entries and exits as they happen.</li>
+              </ul>
+              <div class="project-meta">
+                <a class="link" href="SMGrafana.html">Dashboard snapshot →</a>
+                <span class="stack">Docker · cron · SQLite · Grafana · Slack API</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" id="skills-agents">
+            <span class="project-num">04</span>
+            <div>
+              <h3>Skills &amp; agents</h3>
+              <p class="value">Claude Code skills and agents that make AI-assisted work reviewable.</p>
+            </div>
+            <div>
+              <ul>
+                <li>brutally-honest-review sends work to a fresh, read-only reviewer that must return PASS or REVISE with a concrete fix for every finding.</li>
+                <li>task-gen, karpathy-llm-wiki and book-atomizer turn loose ideas, sources and books into tasks and linked notes.</li>
+                <li>think-outside-of-the-box audits a project and writes one focused deep-research prompt for what it is not trying.</li>
+              </ul>
+              <div class="project-meta">
+                <a class="link" href="https://github.com/TolgaUyanik/Skills" target="_blank" rel="noopener noreferrer">Skills on GitHub ↗</a>
+                <span class="stack">Claude Code · subagents · Markdown</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" id="scrapy-rag">
+            <span class="project-num">05</span>
+            <div>
+              <h3>ScrapyTUyanik &amp; RAG</h3>
+              <p class="value">The scraping and retrieval layer that gives the agents their source material.</p>
+            </div>
+            <div>
+              <ul>
+                <li>A reusable Scrapy template with three spider types: plain HTTP, Playwright for JavaScript-rendered pages, and REST API.</li>
+                <li>Scraped documentation and reference material go into a retrieval (RAG) system that the development agents query.</li>
+                <li>Agents work from the source text, not from memory.</li>
+              </ul>
+              <!-- OWNER: confirm the RAG bullets above match the real system; add a link if it becomes public. -->
+              <div class="project-meta">
+                <a class="link" href="https://github.com/TolgaUyanik/ScrapyTUyanik" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <span class="stack">Scrapy · Playwright · Python</span>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
+    </section>
 
-      <!-- Backtesting Framework -->
-      <div class="project-card">
-        <img src="assets/img/hourglass.webp" alt="Backtesting Framework" class="project-image">
-        <div class="project-overlay"></div>
-        <div class="project-content">
-          <span class="project-tag">Stage 2 — Validate</span>
-          <h3 class="project-title">Backtesting Framework</h3>
-          <p class="project-desc">
-            Five-phase simulation engine with honest, cost-aware accounting. Models real broker fees (0.315% round-trip BIST).
-            Four-metric ranking: weighted Profit Factor, Sharpe, Win Rate, Consistency.
-          </p>
-          <span class="project-link">
-            Simulation Rigor · Statistical Honesty
-          </span>
+    <!-- About -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">About</p>
+          <h2 id="about-title">Data work by day, trading research after hours</h2>
+        </div>
+        <div class="about-grid">
+          <!-- OWNER: replace with the new professional photo; keep the same file names (profile.webp + profile.jpg, 560×700). -->
+          <picture>
+            <source srcset="assets/img/profile.webp" type="image/webp">
+            <img class="about-photo" src="assets/img/profile.jpg" alt="Tolga Uyanik" width="560" height="700">
+          </picture>
+          <div class="about-text">
+            <p>
+              I'm an <strong>analyst at De Canaria</strong>, a job-market intelligence company. On any given day I might be running
+              competitor analysis on a dataset, shaping a new feature for one of our marketplace datasets, building marketing automation
+              on behavioural signals, or fixing a scraper that just broke. The thread across all of it is product judgment:
+              small decisions about messy data that add up to a better product.
+            </p>
+            <p>
+              Outside work I run my own quantitative research stack, from indicator library to paper-trading dashboards.
+              Lately most of the effort goes into making AI agents do that work reliably: scoped issues, isolated worktrees,
+              independent reviews.
+            </p>
+            <dl class="facts">
+              <div><dt>Role</dt><dd>Analyst, De Canaria</dd></div>
+              <div><dt>Focus</dt><dd>Systematic trading research, data products</dd></div>
+              <div><dt>Stack</dt><dd>Python, pandas, Docker, Grafana, Claude Code</dd></div>
+            </dl>
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- Live Trading Engine -->
-      <div class="project-card">
-        <img src="assets/img/StockMarket.jpg" alt="Live Trading Engine" class="project-image">
-        <div class="project-overlay"></div>
-        <div class="project-content">
-          <span class="project-tag">Stage 3 — Deploy</span>
-          <h3 class="project-title">Live Trading Engine</h3>
-          <p class="project-desc">
-            Dockerized, cron-driven engine. Scores markets daily (0–100), sits out when conditions are poor,
-            dispatches paper-trading signals, manages exits, retrains models on schedule.
-          </p>
-          <span class="project-link">
-            Production Engineering · Orchestration
-          </span>
+    <!-- Writing -->
+    <section class="section" id="writing" aria-labelledby="writing-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Writing</p>
+          <h2 id="writing-title">Notes on books and ideas</h2>
+          <p>Long-form notes on business, philosophy and performance.</p>
         </div>
+        <ul class="post-list">
+          <li><a href="BlogPosts/GeorgeSoros.html"><span class="t">The Alchemy of Finance: Soros's theory of reflexivity</span><span class="d">How prices shape the fundamentals they are supposed to reflect.</span><span class="m">Finance</span></a></li>
+          <li><a href="BlogPosts/ExtremeOwnership.html"><span class="t">Extreme Ownership: leaders take responsibility</span><span class="d">How Navy SEAL leadership principles carry over to teams and business.</span><span class="m">Business</span></a></li>
+          <li><a href="BlogPosts/Hardthingabouthardthings.html"><span class="t">The Hard Thing About Hard Things</span><span class="d">Ben Horowitz on running a company when there is no easy answer.</span><span class="m">Business</span></a></li>
+        </ul>
+        <p style="margin-top:24px"><a class="link" href="Blogs.html">All writing →</a></p>
       </div>
+    </section>
 
-      <!-- Analytics Dashboards -->
-      <a class="project-card">
-        <img src="assets/img/Monitoring.jpg" alt="Analytics Dashboards" class="project-image">
-        <div class="project-overlay"></div>
-        <div class="project-content">
-          <span class="project-tag">Stage 4 — Monitor</span>
-          <h3 class="project-title">Analytics Dashboards</h3>
-          <p class="project-desc">
-            Grafana dashboards turning engine output into daily and hourly buy/sell recommendations across BIST and US markets.
-          </p>
-          <span class="project-link">
-            View Live Dashboard
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </span>
+    <!-- Contact -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">Book a call</h2>
+          <p>Open to roles and projects in quant research, analytics and data products. Pick a slot, or write directly.</p>
         </div>
-      </a>
-
-      <!-- Quality Lab -->
-      <div class="project-card">
-        <img src="assets/img/PaperTrading.jpg" alt="Quality Lab" class="project-image">
-        <div class="project-overlay"></div>
-        <div class="project-content">
-          <span class="project-tag">Stage 5 — Verify</span>
-          <h3 class="project-title">Paper-Trading Quality Lab</h3>
-          <p class="project-desc">
-            Forward-testing dashboards grading live strategy quality in real time. The scientific safeguard that
-            catches and retires strategies with inflated in-sample results.
-          </p>
-          <span class="project-link">
-            Scientific Skepticism · Forward-Testing
-          </span>
+        <div class="contact-grid">
+          <ul class="contact-list">
+            <li><a href="mailto:uyaniktolga123@gmail.com"><span>Email</span><span>uyaniktolga123@gmail.com</span></a></li>
+            <li><a href="https://www.linkedin.com/in/tolgauyanik/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span>in/tolgauyanik ↗</span></a></li>
+            <li><a href="https://github.com/TolgaUyanik" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span>TolgaUyanik ↗</span></a></li>
+          </ul>
         </div>
+        <!-- Google appointment schedule, embedded inline (owner choice 2026-12-01).
+             Browsers that block third-party cookies may show it blank: the link below covers them. -->
+        <div class="booking">
+          <iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0SC4il6pYi5-CRbyHnVkxZHEDTQ6Sa1ngfdUcWKd2RYfsWJ_-sesIrZ--sEWO7TOv04EZA_1wM?gv=true" title="Open slots for a 15-minute call with Tolga Uyanik (Google Calendar)"></iframe>
+        </div>
+        <p class="booking-fallback">Slots not showing? <a class="link" href="https://calendar.app.google/X9whTTFDRjfCcjWB8" target="_blank" rel="noopener noreferrer">Open the booking page ↗</a></p>
       </div>
+    </section>
+  </main>
 
-      <!-- Blog Posts -->
-      <a href="blogs-v2.html" class="project-card">
-        <img src="assets/img/Books.jpg" alt="Blog Posts" class="project-image">
-        <div class="project-overlay"></div>
-        <div class="project-content">
-          <span class="project-tag">Research & Writing</span>
-          <h3 class="project-title">Blog Posts</h3>
-          <p class="project-desc">
-            Deep dives into philosophy, business strategy, psychology, and leadership. Distilled insights from books and thinkers.
-          </p>
-          <span class="project-link">
-            Explore Articles
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </span>
-        </div>
-      </a>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Tolga Uyanik</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Blogs.html">Writing</a></li>
+        <li><a href="https://github.com/TolgaUyanik" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/tolgauyanik/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      </ul>
     </div>
-  </section>
-
-  <!-- About -->
-  <section class="about" id="about">
-    <div class="about-grid">
-      <div class="about-left">
-        <p class="about-label">About</p>
-        <div class="about-photo-wrapper">
-          <img src="assets/img/ProfileJuly.jpg" alt="Tolga Uyanik" class="about-photo">
-        </div>
-      </div>
-      <div>
-        <p class="about-content">
-          <strong>Analyst at Canaria</strong>, a Job Market Intelligence platform. On any given day I might be
-          running competitor analysis on a dataset, shaping a new feature for one of our marketplace datasets,
-          building marketing automation on behavioral signals, screening candidates, or fixing a scraper that just broke.
-          The thread across all of it is <strong>product judgment</strong>: small decisions about messy data that compound into a better product.
-        </p>
-        <p class="about-content" style="margin-top: var(--space-md);">
-          Outside work, I run my own <strong>three-stage quantitative research pipeline</strong>. A real-time monitor
-          tracks BIST equities and computes 70+ indicators. A backtesting engine simulates trades under realistic
-          transaction costs. A strategy miner uses XGBoost and Random Forest to surface patterns I'd never spot by hand.
-          Top strategies hit <strong>72–74% win rates</strong> and Profit Factors up to 9.5 in backtesting.
-        </p>
-        <p class="about-content" style="margin-top: var(--space-md); color: var(--fg-muted); font-style: italic;">
-          You can find raw data anywhere. But if you want it clean, enriched, and structured for a specific use case,
-          you need someone who lives in that problem. With financial data, that's me.
-        </p>
-      </div>
-    </div>
-    <div class="about-stats">
-      <div class="stat">
-        <p class="stat-value">70+</p>
-        <p class="stat-label">Indicators</p>
-      </div>
-      <div class="stat">
-        <p class="stat-value">72-74%</p>
-        <p class="stat-label">Win Rate</p>
-      </div>
-      <div class="stat">
-        <p class="stat-value">9.5×</p>
-        <p class="stat-label">Profit Factor</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section class="contact" id="contact">
-    <header class="contact-header">
-      <h2 class="contact-title">Let's Connect</h2>
-      <p class="contact-subtitle">Open to opportunities in analytics, fintech, and trading systems</p>
-    </header>
-
-    <div class="contact-grid">
-      <a href="https://www.linkedin.com/in/tolgauyanik/" class="contact-card" target="_blank" rel="noopener">
-        <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-        </svg>
-        <p class="contact-card-title">LinkedIn</p>
-        <p class="contact-card-value">Tolga Uyanık</p>
-      </a>
-
-      <a href="mailto:uyaniktolga123@gmail.com" class="contact-card">
-        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-          <polyline points="22,6 12,13 2,6"/>
-        </svg>
-        <p class="contact-card-title">Email</p>
-        <p class="contact-card-value">uyaniktolga123@gmail.com</p>
-      </a>
-
-      <a href="https://calendar.app.google/X9whTTFDRjfCcjWB8" class="contact-card" target="_blank" rel="noopener">
-        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-          <line x1="16" y1="2" x2="16" y2="6"/>
-          <line x1="8" y1="2" x2="8" y2="6"/>
-          <line x1="3" y1="10" x2="21" y2="10"/>
-        </svg>
-        <p class="contact-card-title">Schedule Meeting</p>
-        <p class="contact-card-value">Google Calendar</p>
-      </a>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-inner">
-      <span class="footer-name">Tolga Uyanik</span>
-      <span class="footer-dot">·</span>
-      <a href="https://github.com/TolgaUyanik" target="_blank" rel="noopener" class="footer-link">GitHub</a>
-      <span class="footer-dot">·</span>
-      <a href="https://www.linkedin.com/in/tolgauyanik/" target="_blank" rel="noopener" class="footer-link">LinkedIn</a>
-      <span class="footer-dot">·</span>
-      <a href="blogs-v2.html" class="footer-link">Blog</a>
-    </div>
-    <p class="footer-tagline">Building systems that find alpha.</p>
   </footer>
 
-  <script>
-    // Nav scroll effect
-    const nav = document.getElementById('nav');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 100) {
-        nav.classList.add('scrolled');
-      } else {
-        nav.classList.remove('scrolled');
-      }
-    });
-
-    // Intersection Observer for scroll animations
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.animationPlayState = 'running';
-          observer.unobserve(entry.target);
-        }
-      });
-    }, observerOptions);
-
-    document.querySelectorAll('.animate-in').forEach(el => {
-      el.style.animationPlayState = 'paused';
-      observer.observe(el);
-    });
-  </script>
+  <script src="js/site.js"></script>
 </body>
 </html>
