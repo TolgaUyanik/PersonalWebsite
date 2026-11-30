@@ -1,1 +1,9 @@
 /ignore
+# Private / internal: kept locally, never published
+LinkedIn_Profile.md
+Projects.md
+CLAUDE.md
+*.pdf
+BlogPosts/To-do's/
+RealUserAgent/
+docs/
