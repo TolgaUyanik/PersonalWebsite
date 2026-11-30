@@ -334,6 +334,7 @@ header.hero h1 {
   font: 500 13px/1 var(--mono); color: var(--accent); vertical-align: middle;
 }
 .post .multiplier-stat { font: 500 22px/1.2 var(--mono); color: var(--accent); }
+.post .sources p, .post .sources li { font-size: 16px; }
 .post .note, .post .hint, .post .small, .post .sources { font-size: 0.85em; color: var(--muted); }
 .post .good { color: var(--accent); }
 .post .bad { color: var(--bad); }
@@ -365,7 +366,7 @@ header.hero h1 {
 .post .formula-box, .post .equation, .post .value-equation, .post .magic-formula, .post .code-box { overflow-x: auto; }
 .post pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 15px/1.6 var(--mono); margin: 12px 0 0; }
 .post .post-endnote { margin: 48px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
-.post .post-endnote p { color: var(--muted); }
+.post .post-endnote, .post .post-endnote p { color: var(--muted); font: 400 16px/1.6 var(--serif); }
 .post [class$="-box"] > :last-child, .post [class$="-section"] > :last-child, .post .key-concept > :last-child { margin-bottom: 0; }
 
 /* Card family: plain bordered blocks */
