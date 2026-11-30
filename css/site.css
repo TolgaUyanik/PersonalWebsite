@@ -1,7 +1,7 @@
 /* ==========================================================================
    site.css: the one stylesheet for every page (home, writing index, posts).
    Editorial look: warm paper ground, ink text, one deep-green accent.
-   Dark mode follows the OS setting.
+   Dark mode: OS setting by default; the nav toggle saves an override (data-theme).
    ========================================================================== */
 
 :root {
@@ -121,7 +121,7 @@ p { margin: 0; }
   display: inline-flex; align-items: center; min-height: 44px;
   transition: color 0.15s;
 }
-.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--ink); }
+.nav-links a:hover, .nav-links a[aria-current] { color: var(--ink); }
 .theme-toggle {
   order: 3; width: 44px; height: 44px; margin-left: 12px;
   display: inline-flex; align-items: center; justify-content: center;
@@ -175,8 +175,9 @@ p { margin: 0; }
 
 /* Hero */
 .hero { padding: clamp(72px, 12vw, 152px) 0 0; }
-.hero h1 {
-  font: 600 clamp(40px, 6.2vw, 76px)/1.04 var(--serif);
+header.hero h1 {
+  font: 600 clamp(34px, 6.2vw, 76px)/1.04 var(--serif);
+  overflow-wrap: break-word;
   letter-spacing: -0.025em;
   max-width: 15ch;
   margin: 20px 0 28px;
@@ -196,7 +197,7 @@ p { margin: 0; }
   margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line);
   font: 500 13px/1.3 var(--mono); color: var(--muted);
 }
-.flow a { text-decoration: none; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; transition: border-color 0.2s, color 0.2s; }
+.flow a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; transition: border-color 0.2s, color 0.2s; }
 .flow a:hover { border-color: var(--accent); color: var(--accent); }
 .flow .arrow { color: var(--muted); }
 
@@ -251,7 +252,9 @@ p { margin: 0; }
 }
 .topic { margin-top: 64px; }
 .topic h2 { font: 500 13px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
-.topic-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 32px; }
+.topic-nav { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 24px; }
+.topic-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.more-link { margin-top: 24px; }
 
 /* Contact */
 /* Links sit in one row above the booking frame; the frame gets the full width,
@@ -327,6 +330,7 @@ p { margin: 0; }
   border: 1px solid var(--accent); border-radius: 999px;
   font: 500 13px/1 var(--mono); color: var(--accent); vertical-align: middle;
 }
+.post .multiplier-stat { font: 500 22px/1.2 var(--mono); color: var(--accent); }
 .post .note, .post .hint, .post .small { font-size: 0.85em; color: var(--muted); }
 .post .good { color: var(--accent); }
 .post .bad { color: #b4442f; }
@@ -342,7 +346,7 @@ p { margin: 0; }
 /* Callout family: tinted panel with an accent rule */
 .post .key-concept, .post .key-point, .post .key-takeaway, .post .takeaway, .post .golden-rule,
 .post .law-box, .post .metaphor-box, .post .example-box, .post .formula-box, .post .framework-box,
-.post .script-box, .post .summary-box, .post .conclusion-box, .post .conclusion-highlight,
+.post .script-box, .post .summary-box, .post .conclusion-box,
 .post .warning-box, .post .highlight-box, .post .stat-highlight, .post .equation, .post .value-equation,
 .post .magic-formula, .post .code-box, .post .cta-box, .post .cta-section, .post .essence-section,
 .post .transcendence, .post .mastery-section, .post .actionable-section, .post .conclusion {

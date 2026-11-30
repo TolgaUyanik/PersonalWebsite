@@ -12,12 +12,17 @@
   btn.addEventListener('click', function () {
     setOpen(btn.getAttribute('aria-expanded') !== 'true');
   });
-  // Close after choosing a link (same-page anchors) or pressing Escape.
+  function isOpen() { return links.classList.contains('open'); }
+  // Close after choosing a link (same-page anchors), on a click outside the nav,
+  // or on Escape (focus goes back to the toggle).
   links.addEventListener('click', function (e) {
     if (e.target.closest('a')) setOpen(false);
   });
+  document.addEventListener('click', function (e) {
+    if (isOpen() && !e.target.closest('.site-nav')) setOpen(false);
+  });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') setOpen(false);
+    if (e.key === 'Escape' && isOpen()) { setOpen(false); btn.focus(); }
   });
 })();
 
@@ -54,8 +59,11 @@
   }
 
   // Follow OS changes until the visitor makes an explicit choice.
-  media.addEventListener('change', function (e) {
+  function onSystemChange(e) {
     var s = saved();
     if (s !== 'light' && s !== 'dark') apply(e.matches ? 'dark' : 'light');
-  });
+  }
+  // Safari < 14 only has the old addListener API.
+  if (media.addEventListener) media.addEventListener('change', onSystemChange);
+  else media.addListener(onSystemChange);
 })();
