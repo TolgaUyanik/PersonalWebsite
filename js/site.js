@@ -43,8 +43,12 @@
     if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#0f1114' : '#fafaf7');
     if (btn) {
       var next = theme === 'dark' ? 'light' : 'dark';
-      btn.setAttribute('aria-label', 'Switch to ' + next + ' theme');
-      btn.title = 'Switch to ' + next + ' theme';
+      // Turkish pages (lang="tr") get Turkish labels.
+      var label = root.lang === 'tr'
+        ? (next === 'dark' ? 'Koyu temaya geç' : 'Açık temaya geç')
+        : 'Switch to ' + next + ' theme';
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
     }
   }
 
