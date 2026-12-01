@@ -192,6 +192,14 @@ header.hero h1 {
 .hero-enter:nth-child(2) { animation-delay: 0.06s; }
 .hero-enter:nth-child(3) { animation-delay: 0.12s; }
 .hero-enter:nth-child(4) { animation-delay: 0.18s; }
+/* Hero photo: text left, portrait right; on phones the photo sits above the text */
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 56px; align-items: center; }
+.hero-photo { animation: rise 0.7s var(--ease) 0.24s both; }
+.hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); background: var(--surface); }
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+  .hero-photo { order: -1; max-width: 160px; }
+}
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
 /* Flow strip: how the projects feed each other */
@@ -224,8 +232,6 @@ header.hero h1 {
 }
 
 /* About */
-.about-grid { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 56px; align-items: start; }
-.about-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); background: var(--surface); }
 .about-text { display: grid; gap: 20px; font-size: 18px; max-width: 64ch; }
 .about-text strong { font-weight: 600; }
 .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 16px; border-top: 1px solid var(--line); }
@@ -233,8 +239,6 @@ header.hero h1 {
 .facts dt { font: 500 12px/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .facts dd { margin: 6px 0 0; font-size: 16px; }
 @media (max-width: 760px) {
-  .about-grid { grid-template-columns: 1fr; gap: 32px; }
-  .about-photo { max-width: 280px; }
   .facts { grid-template-columns: 1fr; }
 }
 
@@ -351,7 +355,7 @@ header.hero h1 {
 .post .key-concept, .post .key-point, .post .key-takeaway, .post .takeaway, .post .golden-rule,
 .post .law-box, .post .metaphor-box, .post .example-box, .post .formula-box, .post .framework-box,
 .post .script-box, .post .summary-box, .post .conclusion-box,
-.post .warning-box, .post .highlight-box, .post .stat-highlight, .post .equation, .post .value-equation,
+.post .warning-box, .post .highlight-box, .post .equation, .post .value-equation,
 .post .magic-formula, .post .code-box, .post .cta-box, .post .cta-section, .post .essence-section,
 .post .transcendence, .post .mastery-section, .post .actionable-section, .post .conclusion, .post .cta {
   margin: 28px 0; padding: 22px 24px;
@@ -363,6 +367,8 @@ header.hero h1 {
 }
 .post .script-box p, .post .code-box p, .post .formula-box p { font: inherit; }
 .post .warning-box { border-left-color: var(--bad); }
+/* Inline stat inside a sentence (always a <span>): emphasis only, never a panel */
+.post .stat-highlight { font-weight: 600; color: var(--accent); }
 .post .formula-box, .post .equation, .post .value-equation, .post .magic-formula, .post .code-box { overflow-x: auto; }
 .post pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 15px/1.6 var(--mono); margin: 12px 0 0; }
 .post .post-endnote { margin: 48px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
